@@ -1,0 +1,50 @@
+server:
+  port: 4080
+
+spring:
+  application:
+    name: api-gateway
+  cloud:
+    gateway:
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+              - "http://localhost:3000"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+      routes:
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/auth/**, /api/users/**, /api/providers/**
+
+        - id: catalogue-service
+          uri: lb://catalogue-service
+          predicates:
+            - Path=/api/services/**
+
+        - id: service-request
+          uri: lb://service-request
+          predicates:
+            - Path=/api/requests/**
+
+        - id: provider-service
+          uri: lb://provider-service
+          predicates:
+            - Path=/api/provider/**, /api/admin/providers/**, /api/tracking/**
+
+        - id: provider-service-ws
+          uri: lb:ws://provider-service
+          predicates:
+            - Path=/ws/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:4761/eureka
+
+# Must be identical to user-service
+jwt:
+  secret: ${JWT_SECRET:cm9hZHJlc3Etand0LXNlY3JldC1rZXktY2hhbmdlLW1lLWluLXByb2QtMTIzNDU2Nzg5MA==}

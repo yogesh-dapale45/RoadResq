@@ -1,0 +1,32 @@
+server:
+  port: 4083
+
+spring:
+  application:
+    name: service-request
+  datasource:
+    url: jdbc:mysql://localhost:3306/roadresq?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update   # dev only; switch to Flyway/Liquibase before production
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:4761/eureka
+
+# Other services this one calls with RestTemplate (names are the Eureka service names)
+remote-services:
+  catalogue-url: http://catalogue-service
+  provider-url: http://provider-service
+
+# Provider matching
+matching:
+  max-location-age-minutes: 30   # a provider whose last location update is older than this is ignored
+
+# Must be identical to user-service, catalogue-service, provider-service and the gateway
+jwt:
+  secret: ${JWT_SECRET:cm9hZHJlc3Etand0LXNlY3JldC1rZXktY2hhbmdlLW1lLWluLXByb2QtMTIzNDU2Nzg5MA==}

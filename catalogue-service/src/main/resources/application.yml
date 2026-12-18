@@ -1,0 +1,23 @@
+server:
+  port: 4082
+
+spring:
+  application:
+    name: catalogue-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/roadresq?createDatabaseIfNotExist=true&serverTimezone=UTC
+    username: root
+    password: root
+  jpa:
+    hibernate:
+      ddl-auto: update   # dev only; switch to Flyway/Liquibase before production
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:4761/eureka
+
+# Must be identical to user-service and gateway
+jwt:
+  secret: ${JWT_SECRET:cm9hZHJlc3Etand0LXNlY3JldC1rZXktY2hhbmdlLW1lLWluLXByb2QtMTIzNDU2Nzg5MA==}

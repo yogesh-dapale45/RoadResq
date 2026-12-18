@@ -1,0 +1,6 @@
+Add this route under spring.cloud.gateway.routes in gateway/src/main/resources/application.yml:
+
+        - id: catalogue-service
+          uri: lb://catalogue-service
+          predicates:
+            - Path=/api/services/**
