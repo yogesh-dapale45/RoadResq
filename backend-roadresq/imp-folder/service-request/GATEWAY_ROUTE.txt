@@ -1,6 +1,0 @@
-Add under spring.cloud.gateway.routes in gateway/src/main/resources/application.yml:
-
-        - id: service-request
-          uri: lb://service-request
-          predicates:
-            - Path=/api/requests/**
